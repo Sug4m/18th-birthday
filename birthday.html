@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday</title>
+
+<style>
+/* GLOBAL STYLES */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: linear-gradient(to right, purple, rgb(172,118,38));
+    font-family: Arial, sans-serif;
+    overflow-x: hidden;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* TITLE */
+h1 {
+    color: rgb(33,5,30);
+    text-align: center;
+    font-size: 80px;
+    font-weight: 900;
+    margin-top: 10vh;
+    animation: slideUp 1.2s ease-out forwards;
+    opacity: 0;
+}
+
+@keyframes slideUp {
+    0% { transform: translateY(40px); opacity: 0; }
+    100% { transform: translateY(0); opacity: 1; }
+}
+
+/* CONFETTI */
+.confetti {
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0.8;
+    animation-fill-mode: forwards;
+}
+
+@keyframes fall {
+    0% { transform: translateY(0) rotate(0deg); }
+    100% { transform: translateY(110vh) rotate(360deg); }
+}
+
+/* BALLOONS (STAY PUT) */
+.balloon {
+    position: relative;   /* stays put */
+    width: 100px;
+    height: 100px;
+    background: rgb(239,90,231);
+    border-radius: 100%;
+    top: 30px;
+    animation: float 2s ease-in-out infinite alternate;
+    display: inline-block;
+}
+
+.balloon::after {
+    content: "";
+    position: absolute;
+    width: 3px;
+    height: 100px;
+    background: #000;
+    left: 50%;
+    top: 70px;
+}
+
+@keyframes float {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(-20px); }
+}
+
+/* MUSIC BUTTON (STAY PUT) */
+#playMusicBtn {
+    position: relative;   
+    display: block;
+    margin: 10px auto;
+    padding: 12px 18px;
+    font-size: 25px;
+    background: purple;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    top: -51vh;
+}
+
+/* CAKE */
+.cake {
+    position: relative;
+    width: 300px;
+    height: 200px;
+    margin: 320px auto;
+}
+
+.layer {
+    width: 100%;
+    height: 70px;
+    background: #390620;
+    border-radius: 10px;
+    position: absolute;
+    bottom: -20px;
+    box-shadow: 0 4px 5px rgba(0,0,0,0.2);
+}
+
+.layer.middle { bottom: 20px; background: #740d5f; }
+.layer.top { bottom: 60px; background: #c0199f; }
+
+/* CANDLES */
+.candles .candle {
+    position: absolute;
+    width: 10px;
+    height: 50px;
+    background: #fff700;
+    bottom: 130px;
+    border-radius: 2px;
+    margin-left: 25%;
+}
+
+.candles .candle::after {
+    content: '';
+    position: absolute;
+    top: -8px;
+    left: 20%;
+    transform: translateX(-50%);
+    width: 6px;
+    height: 8px;
+    background: orange;
+    border-radius: 50%;
+    animation: flicker 1s infinite;
+}
+
+@keyframes flicker {
+    0%,100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.2,0.8); opacity: 0.8; }
+}
+
+/* GALLERY */
+.gallery {
+    margin-top: 70vh;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 20px;
+    background-color: #050303;
+    max-width: 90vw;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 25px;
+    border-radius: 10px;
+}
+
+.gallery h3 {
+    grid-column: 1 / -1;
+    color: white;
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.thumb {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: transform .2s;
+}
+
+.thumb:hover {
+    transform: scale(1.05);
+}
+
+/* LIGHTBOX */
+#lightbox {
+    display: none;
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.9);
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+
+#lightbox-img {
+    max-width: 90%;
+    max-height: 80%;
+    border-radius: 10px;
+}
+
+#close {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    font-size: 40px;
+    color: white;
+    cursor: pointer;
+}
+
+/* MOBILE RESPONSIVE */
+@media (max-width: 600px) {
+
+    h1 {
+        font-size: 40px;
+        margin-top: 15vh;
+    }
+
+    .balloon {
+        width: 70px;
+        height: 70px;
+    }
+
+    .thumb {
+        height: 130px;
+    }
+
+    .cake {
+        width: 70vw;
+        height: auto;
+    }
+
+    #playMusicBtn {
+        font-size: 18px;
+        padding: 10px 14px;
+    }
+}
+#bookContainer {
+  width: 90vw;
+  max-width: 400px;
+  margin: 50px auto;
+  perspective: 2000px;
+}
+
+#book {
+  width: 100%;
+  height: 300px;
+  position: relative;
+}
+
+.book-page {
+  width: 100%;
+  height: 110%;
+  background: #f7a6d1;
+  border-radius: 10px;
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding: 20px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  /* 3D Flip */
+  transform-origin: left;
+  backface-visibility: hidden;
+  transition: transform 0.8s ease;
+  z-index: 1;
+}
+
+.book-page.cover {
+  background: linear-gradient(to right, purple, pink);
+  color: rgb(236, 236, 236);
+  cursor: pointer;
+}
+
+.book-page.back {
+  background: linear-gradient(to right, #e054cf, #c735b6);
+}
+
+/* Flipped page rotates smoothly */
+.book-page.flipped {
+  transform: rotateY(-180deg);
+}
+
+/* Z-index stacking */
+.book-page:nth-child(1) { z-index: 6; }
+.book-page:nth-child(2) { z-index: 5; }
+.book-page:nth-child(3) { z-index: 4; }
+.book-page:nth-child(4) { z-index: 3; }
+.book-page:nth-child(5) { z-index: 2; }
+.book-page:nth-child(6) { z-index: 1; }
+
+/* Controls */
+#bookControls {
+  display: flex;
+  justify-content: center;
+  margin-top: 50px;
+  gap: 10px;
+}
+
+#bookControls button {
+  padding: 8px 15px;
+  font-size: 16px;
+  border-radius: 6px;
+  border: none;
+  background: purple;
+  color: white;
+  cursor: pointer;
+}
+
+/* Responsive */
+@media(max-width:600px){
+  #book { height: 250px; }
+  .book-page { padding: 15px; }
+  #bookControls button { font-size: 14px; padding: 6px 12px; }
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>HAPPY 18TH BIRTHDAY <br> LOVE 💜!</h1>
+
+<!-- Balloons (stay put in content) -->
+<div style="text-align:center;">
+    <div class="balloon" id="balloonLeft"></div>
+    <div class="balloon" id="balloonRight"></div>
+</div>
+
+<!-- Music -->
+<audio id="music" loop>
+  <source src="Happy Birthday! (祝你生日快乐)  Holidays  Chinese song  By Little Fox.mp3" type="audio/mp3">
+</audio>
+
+<button id="playMusicBtn">🎵 Play Music</button>
+
+<!-- Cake -->
+<div class="cake">
+    <div class="layer bottom"></div>
+    <div class="layer middle"></div>
+    <div class="layer top"></div>
+    <div class="candles">
+        <div class="candle" style="left:20px"></div>
+        <div class="candle" style="left:50px"></div>
+        <div class="candle" style="left:80px"></div>
+    </div>
+</div>
+
+<!-- Gallery -->
+<div class="gallery">
+    <h3>YOUR MOST CUTE & BEAUTIFUL PICTURES FOR ME 🥰<br>CLICK THE PICTURES</h3>
+
+    <img src="t1.jpg" class="thumb" alt="Photo 1">
+    <img src="t2.jpg" class="thumb" alt="Photo 2">
+    <img src="t3.jpg" class="thumb" alt="Photo 3">
+    <img src="t4.jpg" class="thumb" alt="Photo 4">
+    <img src="t5.jpg" class="thumb" alt="Photo 5">
+    <img src="t6.jpg" class="thumb" alt="Photo 6">
+    <img src="t7.jpg" class="thumb" alt="Photo 7">
+    <img src="t8.jpg" class="thumb" alt="Photo 8">
+    <img src="t9.jpg" class="thumb" alt="Photo 9">
+    <img src="t10.jpg" class="thumb" alt="Photo 10">
+    <img src="t11.jpg" class="thumb" alt="Photo 11">
+    <img src="t12.jpg" class="thumb" alt="Photo 12">
+    <img src="t13.jpg" class="thumb" alt="Photo 13">
+    <img src="t14.jpg" class="thumb" alt="Photo 14">
+</div>
+
+<!-- Lightbox -->
+<div id="lightbox">
+    <span id="close">&times;</span>
+    <img id="lightbox-img" src="">
+</div>
+
+<div id="bookContainer">
+  <div id="book">
+    <!-- Cover -->
+    <div class="book-page cover">
+      <h2>MY LETTER FOR YOU <br><center>💜</center></h2>
+      <p>BY: LOVEY</p>
+    </div>
+
+    <!-- Page 1 -->
+    <div class="book-page">
+      <h3>Dear Love...</h3>
+      <p>
+        HELLO LOVE, HAPPY 18TH BIRTHDAY!!! 🎈🎊
+        Matanda ka na HAHAHAHAHH, di ka na minor HAHAHAH, pwede ka na makulong ehheheeh.
+        Btw... 18 is a special age, it's the start of your journey into adulthood.
+        I hope this year brings you lots of joy, success, and unforgettable memories.
+        Remember to always stay true to yourself and never stop chasing your dreams.
+      </p>
+    </div>
+
+    <!-- Page 2 -->
+    <div class="book-page">
+      <p>
+        Even though sometimes life can be challenging, always remember that you have the strength and resilience to overcome anything that comes your way.
+        Embrace the opportunities that come your way and make the most out of every moment.
+        And also, don't forget to take care of your self, both physically and mentally.
+        ALways pray to God and trust in his plan for you. Strong your faith with God.
+      </p>
+    </div>
+
+    <!-- Page 3-->
+    <div class="book-page">
+      <p>
+        And if ever you are so down, problems or anything else, always remember that im here for you.
+        Im here to support you, encourage you, and love you unconditionally.
+        Don't be shy to ask me for help, okiee??? We are helping each other all the way.
+        And also, im so proud for you, because all the suffer, hardships, and struggles lasted year, you made it through.
+        You are stronger than you think, stay positive and keep pushing forward.
+      </p>
+    </div>
+
+    <div class="book-page">
+      <p>
+        And before I end this letter, I just want to say sorry for all the times I made you sad or upset.
+        I never meant to hurt you love, I LOVE YOU SO MUCHHH MWA MWA MWA.
+        And also, sorry because my gift for you is delay EHEHEHE, just wait for it okiee???
+        I hope you like it when you receive it ehehehe. And I hope you like this website too AAHHAH.
+        Once again, HAPPY 18TH BIRTHDAY LOVEEEEEE!!! I LOVE YOUUUUUUUU MWA MWA MWA
+        💜💜💜
+      </p>
+    </div>
+
+    <!-- Back Page -->
+    <div class="book-page back">
+      <h3>💜 The End 💜</h3>
+      <p>Thank you for reading my letter!</p>
+    </div>
+  </div>
+
+  <!-- Controls -->
+  <div id="bookControls">
+    <button id="prevPageBtn">⬅️ Previous</button>
+    <button id="nextPageBtn">Next ➡️</button>
+    <button id="closeBookBtn">Close Book ❌</button>
+  </div>
+</div>
+
+
+<script>
+/* CONFETTI */
+function makeConfetti() {
+    const confetti = document.createElement("div");
+    confetti.classList.add("confetti");
+
+    // RANDOM COLOR
+    const colors = ["#b300ff", "#d966ff", "#9933ff", "#cc80ff", "#ff66cc", "#ff99ff"];
+    confetti.style.background = colors[Math.floor(Math.random()*colors.length)];
+
+    // RANDOM SIZE
+    const width = Math.random() * 12 + 5;  // 5-17px
+    const height = width * 1.5;
+    confetti.style.width = width + "px";
+    confetti.style.height = height + "px";
+
+    // RANDOM LEFT
+    confetti.style.left = Math.random() * 100 + "vw";
+
+    // START FROM TOP
+    confetti.style.top = "-20px";
+
+    // RANDOM FALL DURATION
+    const fallDuration = Math.random() * 2 + 3; // 3s to 5s
+    confetti.style.animation = `fall ${fallDuration}s linear forwards`;
+
+    document.body.appendChild(confetti);
+
+    // REMOVE AFTER ANIMATION
+    setTimeout(() => confetti.remove(), fallDuration*1000);
+}
+
+// CREATE CONFETTI CONTINUOUSLY
+setInterval(makeConfetti, 180);
+
+/* MUSIC */
+const music = document.getElementById("music");
+const playBtn = document.getElementById("playMusicBtn");
+
+playBtn.onclick = () => {
+    music.play();
+    playBtn.style.display = "none";
+};
+
+/* LIGHTBOX */
+const lightbox = document.getElementById('lightbox');
+const lightboxImg = document.getElementById('lightbox-img');
+const closeBtn = document.getElementById('close');
+const thumbs = document.querySelectorAll('.thumb');
+
+thumbs.forEach(thumb => {
+    thumb.onclick = () => {
+        lightbox.style.display = "flex";
+        lightboxImg.src = thumb.src;
+    };
+});
+
+closeBtn.onclick = () => {
+    lightbox.style.display = "none";
+};
+
+lightbox.onclick = e => {
+    if(e.target === lightbox) lightbox.style.display = "none";
+};
+const bookPages = document.querySelectorAll('#book .book-page');
+let currentBookPage = 0;
+
+const nextPageBtn = document.getElementById('nextPageBtn');
+const prevPageBtn = document.getElementById('prevPageBtn');
+const closeBookBtn = document.getElementById('closeBookBtn');
+
+nextPageBtn.addEventListener('click', () => {
+  if(currentBookPage < bookPages.length - 1){
+    bookPages[currentBookPage].classList.add('flipped');
+    currentBookPage++;
+  }
+});
+
+prevPageBtn.addEventListener('click', () => {
+  if(currentBookPage > 0){
+    currentBookPage--;
+    bookPages[currentBookPage].classList.remove('flipped');
+  }
+});
+
+closeBookBtn.addEventListener('click', () => {
+  // Reset book to cover
+  bookPages.forEach(page => page.classList.remove('flipped'));
+  currentBookPage = 0;
+});
+
+</script>
+
+</body>
+</html>
